@@ -1,0 +1,16 @@
+#!/bin/sh
+
+receiver="$1"
+iface="$2"
+
+if [ -z "$receiver" ] || [ -z "$iface" ]; then
+    echo "missing args" >&2
+    exit 1
+fi
+
+if [ "$iface" = "broken.Interface" ]; then
+    echo "broken interface" >&2
+    exit 1
+fi
+
+printf '\nfunc (%s) Read(p []byte) (n int, err error) {\n\tpanic("TODO")\n}\n' "$receiver"

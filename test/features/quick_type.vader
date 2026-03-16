@@ -2,6 +2,10 @@
 # Test GoQuickType #
 ####################
 
+Execute (set up mocked quicktype binary):
+  let g:old_path = $PATH
+  let $PATH = fnamemodify(getcwd() . '/test/fixtures/bin', ':p') . ':' . g:old_path
+
 Given go (file with nothing):
 
 Execute:
@@ -61,4 +65,8 @@ Expect:
   	Hello    string `json:"hello"`
   	Greeting int64  `json:"greeting"`
   }
+  
+
+Execute (restore PATH):
+  let $PATH = g:old_path
   

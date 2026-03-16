@@ -93,6 +93,13 @@ vim.api.nvim_create_user_command(
         nargs = 0,
     }
 )
+vim.api.nvim_create_user_command(
+    'GoImpl',
+    'lua require("go.impl").impl({<f-args>})',
+    {
+        nargs = '+',
+    }
+)
 
 -- import
 vim.api.nvim_create_user_command(

@@ -165,6 +165,12 @@ Commands~
 `:GoAddTest`                                                      *:GoAddTest*
     Generate unit test for current function.
 
+`:GoImpl(interface, [receiver])`                                    *:GoImpl*
+    Generate interface method stubs via `impl`.
+    With only `interface`, nvim-go infers the current type and receiver form
+    from cursor context. With `receiver`, the explicit receiver type is used
+    directly, e.g. `:GoImpl io.Reader *Buffer`.
+
 `:GoToTest(cmd)`                                       *:GoTestOpen* *:GoToTest*
 `:GoTestOpen(cmd)`
     Go from `*.go` to `*_test.go` or go back. It will create new file if

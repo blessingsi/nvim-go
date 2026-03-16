@@ -1,0 +1,48 @@
+################
+# Test GoImpl  #
+################
+
+Execute (set up mocked impl binary):
+  let g:old_path = $PATH
+  let $PATH = fnamemodify(getcwd() . '/test/fixtures/bin', ':p') . ':' . g:old_path
+
+Given go (infer receiver from current type):
+  package reader
+
+  type Buffer struct {
+  }
+
+Execute:
+  GoImpl io.Reader
+
+Expect:
+  package reader
+
+  type Buffer struct {
+  }
+
+  func (b *Buffer) Read(p []byte) (n int, err error) {
+  	panic("TODO")
+  }
+
+Given go (use explicit receiver override):
+  package reader
+
+  type Buffer struct {
+  }
+
+Execute:
+  GoImpl io.Reader Buffer
+
+Expect:
+  package reader
+
+  type Buffer struct {
+  }
+
+  func (b Buffer) Read(p []byte) (n int, err error) {
+  	panic("TODO")
+  }
+
+Execute (restore PATH):
+  let $PATH = g:old_path

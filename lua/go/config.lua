@@ -55,6 +55,7 @@ M.tools = {
     { name = 'quicktype', src = 'quicktype', pkg_mgr = 'npm' },
     { name = 'gotests', src = 'github.com/cweill/gotests/gotests' },
     { name = 'iferr', src = 'github.com/koron/iferr' },
+    { name = 'impl', src = 'github.com/josharian/impl' },
 }
 
 function M.get_tool(name)

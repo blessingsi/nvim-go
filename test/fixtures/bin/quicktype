@@ -1,0 +1,15 @@
+#!/bin/sh
+
+top_level="JSON"
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --top-level)
+            shift
+            top_level="$1"
+            ;;
+    esac
+    shift
+done
+
+printf 'type %s struct {\n\tHello    string `json:"hello"`\n\tGreeting int64  `json:"greeting"`\n}\n' "$top_level"

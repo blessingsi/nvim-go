@@ -4,7 +4,7 @@ set rtp+=../vader.vim/
 
 runtime! plugin/plenary.vim
 runtime! plugin/vader.vim
-runtime! plugin/go.vim
-runtime! after/ftplugin/go.vim
+runtime! plugin/go.lua
+runtime! after/ftplugin/go.lua
 
 set noet
